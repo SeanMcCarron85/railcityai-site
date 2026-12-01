@@ -21,20 +21,21 @@
 <meta name="twitter:title" content="Shop | Rail City AI">
 <meta name="twitter:description" content="Rail City AI gear, made for Durand, Michigan's railroad town. Tees, a polo, hoodies and a desk mat, printed on premium blanks and shipped by our print partner, Fourthwall.">
 <meta name="twitter:image" content="https://railcityai.com/assets/og-image.png">
-<link rel="icon" href="/assets/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-latin-700-normal.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/chakra-petch-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/shop-cards.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Rail City AI home">
-      <img src="/assets/favicon.svg" alt="" width="40" height="40">
+      <img src="../assets/favicon.svg" alt="" width="40" height="40">
       <span>RAIL CITY AI</span>
     </a>
     <nav class="site-nav" aria-label="Main">
@@ -60,91 +61,112 @@
 
   <section class="section" aria-label="Products">
     <div class="wrap">
-      <!-- PRODUCT GRID: one <article> per product. To add a product, copy a card,
-           then change the image, alt text, name, price and Fourthwall link.
-           Images live in /assets/merch/ as 800x1000 WebP files. -->
+      <!-- Product cards. One link per card; hover (desktop) or swipe (touch) shows the back. -->
+      <p class="shop-partner">Orders are sold and shipped by Fourthwall.</p>
       <div class="grid grid-3 shop-grid">
-        <article class="card shop-card">
-          <div class="shop-art">
-            <img src="/assets/merch/rail-city-ai-hoodie.webp" alt="Navy pullover Rail City AI Hoodie with a front pocket and the cyan hexagon train badge printed on the left chest" width="800" height="1000" loading="lazy">
+        <a class="card shop-card" href="https://rail-city-ai-shop.fourthwall.com/products/rail-city-ai-hoodie" target="_blank" rel="noopener" aria-label="Buy the Rail City AI Hoodie, $44.99 (opens our Fourthwall store in a new tab)">
+          <div class="shop-art" data-count="3">
+            <img class="shop-shot is-active" data-role="front" src="../assets/merch/rail-city-ai-hoodie-front.webp" alt="Front of the navy Rail City AI Hoodie, with the cyan hexagon train badge on the left chest" width="800" height="1000" loading="eager">
+            <img class="shop-shot" data-role="back" src="../assets/merch/rail-city-ai-hoodie-back.webp" alt="Back of the navy Rail City AI Hoodie, with the full Rail City AI logo and Durand, Michigan" width="800" height="1000" loading="lazy">
+            <img class="shop-shot" data-role="fit" src="../assets/merch/rail-city-ai-hoodie-fit.webp" alt="The navy Rail City AI Hoodie worn on a model" width="800" height="1000" loading="lazy">
+            <span class="shop-dots" aria-hidden="true">
+              <i class="is-active"></i>
+              <i></i>
+              <i></i>
+            </span>
           </div>
           <div class="shop-body">
             <h2 class="shop-name">Rail City AI Hoodie</h2>
             <p class="shop-price">$44.99</p>
-            <a class="btn btn-primary shop-buy" href="https://rail-city-ai-shop.fourthwall.com/products/rail-city-ai-hoodie" target="_blank" rel="noopener">Buy the Rail City AI Hoodie <span class="shop-handoff">(opens our Fourthwall shop)</span></a>
+            <span class="shop-cta">Buy</span>
           </div>
-        </article>
+        </a>
 
-        <article class="card shop-card">
-          <div class="shop-art">
-            <img src="/assets/merch/rail-city-ai-zip-hoodie.webp" alt="Navy full-zip Rail City AI Zip Hoodie with front pockets and the cyan hexagon train badge printed on the left chest" width="800" height="1000" loading="lazy">
+        <a class="card shop-card" href="https://rail-city-ai-shop.fourthwall.com/products/rail-city-ai-zip-hoodie" target="_blank" rel="noopener" aria-label="Buy the Rail City AI Zip Hoodie, $54.99 (opens our Fourthwall store in a new tab)">
+          <div class="shop-art" data-count="3">
+            <img class="shop-shot is-active" data-role="front" src="../assets/merch/rail-city-ai-zip-hoodie-front.webp" alt="Front of the navy Rail City AI Zip Hoodie, with the cyan hexagon train badge on the left chest" width="800" height="1000" loading="eager">
+            <img class="shop-shot" data-role="back" src="../assets/merch/rail-city-ai-zip-hoodie-back.webp" alt="Back of the navy Rail City AI Zip Hoodie, with the full Rail City AI logo and Durand, Michigan" width="800" height="1000" loading="lazy">
+            <img class="shop-shot" data-role="fit" src="../assets/merch/rail-city-ai-zip-hoodie-fit.webp" alt="The navy Rail City AI Zip Hoodie worn on a model" width="800" height="1000" loading="lazy">
+            <span class="shop-dots" aria-hidden="true">
+              <i class="is-active"></i>
+              <i></i>
+              <i></i>
+            </span>
           </div>
           <div class="shop-body">
             <h2 class="shop-name">Rail City AI Zip Hoodie</h2>
             <p class="shop-price">$54.99</p>
-            <a class="btn btn-primary shop-buy" href="https://rail-city-ai-shop.fourthwall.com/products/rail-city-ai-zip-hoodie" target="_blank" rel="noopener">Buy the Rail City AI Zip Hoodie <span class="shop-handoff">(opens our Fourthwall shop)</span></a>
+            <span class="shop-cta">Buy</span>
           </div>
-        </article>
+        </a>
 
-        <article class="card shop-card">
-          <div class="shop-art">
-            <img src="/assets/merch/rail-city-ai-desk-mat.webp" alt="Rail City AI desk mat: a dark mat with the hexagon train badge, the words Rail City AI, Off the Rails. On the Screen., and rail tracks that turn into cyan circuit lines" width="800" height="1000" loading="lazy">
+        <a class="card shop-card" href="https://rail-city-ai-shop.fourthwall.com/products/rail-city-ai-desk-mat" target="_blank" rel="noopener" aria-label="Buy the Rail City AI Desk Mat, $24.99 (opens our Fourthwall store in a new tab)">
+          <div class="shop-art" data-count="1">
+            <img class="shop-shot is-active" data-role="front" src="../assets/merch/rail-city-ai-desk-mat-front.webp" alt="Rail City AI desk mat: a dark mat with the hexagon train badge, the words Rail City AI, Off the Rails. On the Screen., and rail tracks that turn into cyan circuit lines" width="800" height="1000" loading="eager">
           </div>
           <div class="shop-body">
             <h2 class="shop-name">Rail City AI Desk Mat</h2>
             <p class="shop-price">$24.99</p>
-            <a class="btn btn-primary shop-buy" href="https://rail-city-ai-shop.fourthwall.com/products/rail-city-ai-desk-mat" target="_blank" rel="noopener">Buy the Rail City AI Desk Mat <span class="shop-handoff">(opens our Fourthwall shop)</span></a>
+            <span class="shop-cta">Buy</span>
           </div>
-        </article>
+        </a>
 
-        <article class="card shop-card" id="rail-city-ai-tee">
-          <div class="shop-views">
-            <figure>
-              <img src="/assets/merch/rail-city-ai-tee-front.webp" alt="Front of the navy Rail City AI Tee, with the cyan hexagon train badge printed on the left chest" width="800" height="1000" loading="lazy">
-              <figcaption>Front</figcaption>
-            </figure>
-            <figure>
-              <img src="/assets/merch/rail-city-ai-tee-back.webp" alt="Back of the navy Rail City AI Tee, with the full Rail City AI logo and Durand, Michigan printed across the back" width="800" height="1000" loading="lazy">
-              <figcaption>Back</figcaption>
-            </figure>
-            <figure>
-              <img src="/assets/merch/rail-city-ai-tee-fit.webp" alt="The navy Rail City AI Tee worn on a model, showing the front badge and how the shirt hangs" width="800" height="1000" loading="lazy">
-              <figcaption>Fit</figcaption>
-            </figure>
+        <a class="card shop-card" href="https://rail-city-ai-shop.fourthwall.com/products/rail-city-ai-tee" target="_blank" rel="noopener" aria-label="Buy the Rail City AI Tee, $33.99 (opens our Fourthwall store in a new tab)">
+          <div class="shop-art" data-count="3">
+            <img class="shop-shot is-active" data-role="front" src="../assets/merch/rail-city-ai-tee-front.webp" alt="Front of the navy Rail City AI Tee, with the cyan hexagon train badge on the left chest" width="800" height="1000" loading="eager">
+            <img class="shop-shot" data-role="back" src="../assets/merch/rail-city-ai-tee-back.webp" alt="Back of the navy Rail City AI Tee, with the full Rail City AI logo and Durand, Michigan" width="800" height="1000" loading="lazy">
+            <img class="shop-shot" data-role="fit" src="../assets/merch/rail-city-ai-tee-fit.webp" alt="The navy Rail City AI Tee worn on a model" width="800" height="1000" loading="lazy">
+            <span class="shop-dots" aria-hidden="true">
+              <i class="is-active"></i>
+              <i></i>
+              <i></i>
+            </span>
           </div>
           <div class="shop-body">
             <h2 class="shop-name">Rail City AI Tee</h2>
             <p class="shop-price">$33.99</p>
-            <a class="btn btn-primary shop-buy" href="https://rail-city-ai-shop.fourthwall.com/products/rail-city-ai-tee" target="_blank" rel="noopener">Buy the Rail City AI Tee <span class="shop-handoff">(opens our Fourthwall shop)</span></a>
+            <span class="shop-cta">Buy</span>
           </div>
-        </article>
+        </a>
 
-        <article class="card shop-card">
-          <div class="shop-art">
-            <img src="/assets/merch/rail-city-ai-long-sleeve-tee.webp" alt="Slate navy Rail City AI Long Sleeve Tee with ribbed cuffs and the cyan hexagon train badge printed on the left chest" width="800" height="1000" loading="lazy">
+        <a class="card shop-card" href="https://rail-city-ai-shop.fourthwall.com/products/rail-city-ai-long-sleeve-tee" target="_blank" rel="noopener" aria-label="Buy the Rail City AI Long Sleeve Tee, $43.99 (opens our Fourthwall store in a new tab)">
+          <div class="shop-art" data-count="3">
+            <img class="shop-shot is-active" data-role="front" src="../assets/merch/rail-city-ai-long-sleeve-tee-front.webp" alt="Front of the slate navy Rail City AI Long Sleeve Tee, with the cyan hexagon train badge on the left chest" width="800" height="1000" loading="eager">
+            <img class="shop-shot" data-role="back" src="../assets/merch/rail-city-ai-long-sleeve-tee-back.webp" alt="Back of the slate navy Rail City AI Long Sleeve Tee, with the full Rail City AI logo and Durand, Michigan" width="800" height="1000" loading="lazy">
+            <img class="shop-shot" data-role="fit" src="../assets/merch/rail-city-ai-long-sleeve-tee-fit.webp" alt="The slate navy Rail City AI Long Sleeve Tee worn on a model" width="800" height="1000" loading="lazy">
+            <span class="shop-dots" aria-hidden="true">
+              <i class="is-active"></i>
+              <i></i>
+              <i></i>
+            </span>
           </div>
           <div class="shop-body">
             <h2 class="shop-name">Rail City AI Long Sleeve Tee</h2>
             <p class="shop-price">$43.99</p>
-            <a class="btn btn-primary shop-buy" href="https://rail-city-ai-shop.fourthwall.com/products/rail-city-ai-long-sleeve-tee" target="_blank" rel="noopener">Buy the Rail City AI Long Sleeve Tee <span class="shop-handoff">(opens our Fourthwall shop)</span></a>
+            <span class="shop-cta">Buy</span>
           </div>
-        </article>
+        </a>
 
-        <article class="card shop-card">
-          <div class="shop-art">
-            <img src="/assets/merch/rail-city-ai-polo.webp" alt="Navy Rail City AI Polo with a three-button collar, the Rail City AI wordmark with an arched rail-and-circuit logo on the left chest, and the hexagon train badge on the sleeve" width="800" height="1000" loading="lazy">
+        <a class="card shop-card" href="https://rail-city-ai-shop.fourthwall.com/products/rail-city-ai-polo" target="_blank" rel="noopener" aria-label="Buy the Rail City AI Polo, $55.99 (opens our Fourthwall store in a new tab)">
+          <div class="shop-art" data-count="2">
+            <img class="shop-shot is-active" data-role="front" src="../assets/merch/rail-city-ai-polo-front.webp" alt="Front of the navy Rail City AI Polo, with the wordmark on the left chest and the hexagon train badge on the sleeve" width="800" height="1000" loading="eager">
+            <img class="shop-shot" data-role="back" src="../assets/merch/rail-city-ai-polo-back.webp" alt="Back of the navy Rail City AI Polo, which has no back print" width="800" height="1000" loading="lazy">
+            <span class="shop-dots" aria-hidden="true">
+              <i class="is-active"></i>
+              <i></i>
+            </span>
           </div>
           <div class="shop-body">
             <h2 class="shop-name">Rail City AI Polo</h2>
             <p class="shop-price">$55.99</p>
-            <a class="btn btn-primary shop-buy" href="https://rail-city-ai-shop.fourthwall.com/products/rail-city-ai-polo" target="_blank" rel="noopener">Buy the Rail City AI Polo <span class="shop-handoff">(opens our Fourthwall shop)</span></a>
+            <span class="shop-cta">Buy</span>
           </div>
-        </article>
+        </a>
       </div>
 
-      <div class="btn-row shop-more">
-        <a class="btn btn-secondary shop-buy" href="https://rail-city-ai-shop.fourthwall.com" target="_blank" rel="noopener">Visit the full shop <span class="shop-handoff">(opens our Fourthwall shop)</span></a>
-      </div>
+      <p class="shop-more">
+        <a href="https://rail-city-ai-shop.fourthwall.com" target="_blank" rel="noopener">Visit the full shop<span class="visually-hidden"> (opens our Fourthwall store in a new tab)</span></a>
+      </p>
     </div>
   </section>
 
@@ -162,7 +184,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="/" aria-label="Rail City AI home">
-          <img src="/assets/favicon.svg" alt="" width="40" height="40">
+          <img src="../assets/favicon.svg" alt="" width="40" height="40">
           <span>RAIL CITY AI</span>
         </a>
         <p>A small studio and tech lab in Durand, Michigan. Every host is an AI character, and we say so.</p>
@@ -195,5 +217,6 @@
     </div>
   </div>
 </footer>
+<script src="../assets/shop-cards.js" defer></script>
 </body>
 </html>
