@@ -165,14 +165,6 @@ main { display: block; }
   display: block; width: min(100%, 460px); height: auto;
   filter: drop-shadow(0 24px 28px rgba(0, 0, 0, 0.55));
 }
-.chip {
-  display: inline-flex; align-items: center; gap: 8px; margin-top: 8px;
-  background: var(--surface-2); color: var(--text);
-  border: 1px solid var(--line-strong); border-radius: 999px;
-  padding: 7px 14px; font-size: 0.9rem; font-weight: 500;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-}
-.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); }
 @media (max-width: 959px) {
   .hero-grid { gap: 16px; }
   .hero-mascot img { width: min(100%, 320px); }
@@ -221,76 +213,22 @@ main { display: block; }
   to   { opacity: 1;   transform: translate(-50%, -50%) scale(1.04); }
 }
 
-/* Hero details: train or signal. Toggle with data-hero-detail="train"|"signal" on .hero. Default is train. */
-.hero-train, .hero-signal { display: none; }
-.hero[data-hero-detail="train"] .hero-train { display: block; }
-.hero[data-hero-detail="signal"] .hero-signal { display: block; }
+/* Hero detail: a quiet passenger-train silhouette that crosses the skyline now and then. Decorative (aria-hidden). */
 .hero-train {
-  fill: #d5dee6;
-  opacity: 0.42;
-  transform-box: view-box;
-  transform-origin: 0 0;
-  transform: translateX(-180px);
-  animation: hero-train 26s linear infinite;
+  fill: #cfd9e3; opacity: 0.46;
+  transform-box: view-box; transform-origin: 0 0;
+  transform: translateX(-430px);
+  animation: hero-train 28s linear infinite;
 }
 @keyframes hero-train {
-  0%, 6% { transform: translateX(-180px); }
-  34% { transform: translateX(1500px); }
-  34.01%, 100% { transform: translateX(-180px); }
-}
-.hero-signal-lamp {
-  opacity: 0.28;
-  animation: hero-signal 3.2s ease-in-out infinite;
-}
-@keyframes hero-signal {
-  0%, 100% { opacity: 0.22; }
-  50% { opacity: 0.62; }
+  0%, 4% { transform: translateX(-430px); }
+  62% { transform: translateX(1470px); }
+  62.01%, 100% { transform: translateX(-430px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-mascot::before { animation: none; }
-  .hero-train, .hero-signal-lamp { animation: none !important; }
-  .hero[data-hero-detail="train"] .hero-train {
-    transform: translateX(620px);
-    opacity: 0.38;
-  }
-  .hero[data-hero-detail="signal"] .hero-signal-lamp { opacity: 0.35; }
+  .hero-train { animation: none !important; transform: translateX(520px); opacity: 0.4; }
 }
-
-
-
-/* ---------- Featured video ---------- */
-.video-grid { display: grid; gap: 28px; align-items: center; }
-@media (min-width: 960px) { .video-grid { grid-template-columns: 1.55fr 1fr; gap: 48px; } }
-.video-frame {
-  position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000;
-  border: 1px solid var(--line-strong); border-radius: var(--radius);
-  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
-}
-.video-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.video-start {
-  position: absolute; inset: 0; width: 100%; padding: 0; border: 0; cursor: pointer;
-  display: grid; place-items: center; color: inherit; text-decoration: none;
-  background: linear-gradient(180deg, transparent 55%, rgba(15, 17, 21, 0.45));
-}
-.video-start[hidden] { display: none; }
-.video-start:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
-.video-play {
-  width: 72px; height: 72px; border-radius: 50%;
-  background: rgba(15, 17, 21, 0.85); border: 1px solid var(--line-strong);
-  display: grid; place-items: center; transition: border-color 0.2s ease, transform 0.2s ease;
-}
-.video-play::before {
-  content: ""; margin-left: 5px; border-style: solid; border-width: 11px 0 11px 18px;
-  border-color: transparent transparent transparent var(--text);
-}
-.video-start:hover .video-play, .video-start:focus-visible .video-play { border-color: var(--cyan); transform: scale(1.06); }
-.video-info h2 { margin-bottom: 12px; }
-.video-title { color: var(--text); font-size: 1.15rem; font-weight: 500; margin-bottom: 8px; }
-.video-info .credit { color: var(--muted); font-size: 0.95rem; }
-.video-short { margin: 18px 0 0; font-size: 0.98rem; }
-.video-short a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
-.video-short a:hover { color: var(--text); }
 
 .page-hero { padding: 64px 0 48px; }
 @media (min-width: 900px) { .page-hero { padding: 96px 0 56px; } }
@@ -359,28 +297,24 @@ main { display: block; }
 }
 .credit::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); flex: none; }
 .channel-card .btn { margin: auto 28px 28px; }
-.channel-art:not(:has(img)) { display: none; }
-.channel-card:not(:has(.channel-art img)) .channel-top { margin-top: 22px; }
 .channels-grid .channel-featured { border-color: var(--line-strong); }
-@media (min-width: 640px) {
-  .channels-grid .channel-featured { grid-column: 1 / -1; }
-}
-.channel-featured .channel-top { gap: 16px; }
+@media (min-width: 640px) { .channels-grid .channel-featured { grid-column: 1 / -1; } }
+.channel-featured-body { display: flex; flex-direction: column; flex: 1; }
+.channel-featured-body > p { margin-left: 28px; margin-right: 28px; }
+.channel-featured .channel-top { gap: 16px; margin-top: 20px; }
+.channel-featured .channel-top > div { padding-top: 0; align-self: center; }
 .channel-featured .channel-top .eyebrow { margin-bottom: 6px; }
 .channel-featured .channel-top h3 { font-size: 1.5rem; }
-.channel-featured .channel-mono { width: 72px; height: 72px; font-size: 1.35rem; }
+.channel-featured .channel-avatar { width: 72px; height: 72px; }
+.channel-featured .channel-art img { display: block; }
 @media (min-width: 960px) {
-  .channel-featured {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    column-gap: 24px;
-  }
-  .channel-featured .channel-top { grid-column: 1; margin-bottom: 0; }
-  .channel-featured > p { grid-column: 1; }
-  .channel-featured .btn { grid-column: 2; grid-row: 1 / span 3; margin: 0 28px 0 0; align-self: center; }
+  .channel-featured { display: grid; grid-template-columns: 1.15fr 1fr; align-items: stretch; }
+  .channel-featured .channel-art { aspect-ratio: auto; height: 100%; border-bottom: 0; border-right: 1px solid var(--line); }
+  .channel-featured-body { justify-content: center; padding: 28px 0; }
+  .channel-featured .channel-top { margin: 0 28px 14px; }
+  .channel-featured .channel-top > div { padding-top: 0; align-self: center; }
+  .channel-featured .btn { margin: 8px 28px 0; }
 }
-
 
 /* Coming-soon tiles */
 .tile { min-height: 150px; }
