@@ -148,7 +148,7 @@ main { display: block; }
 .section-link { margin-top: 28px; }
 
 /* ---------- Hero ---------- */
-.hero { padding: 48px 0 64px; overflow-x: clip; }
+.hero { padding: 48px 0 64px; overflow-x: clip; position: relative; isolation: isolate; }
 @media (min-width: 900px) { .hero { padding: 96px 0 112px; } }
 .hero-grid { display: grid; gap: 48px; align-items: center; }
 @media (min-width: 960px) { .hero-grid { grid-template-columns: 0.95fr 1.15fr; gap: 48px; } }
@@ -176,6 +176,80 @@ main { display: block; }
   .hero-grid { gap: 16px; }
   .hero-mascot img { width: min(100%, 320px); }
 }
+
+/* Hero depth: decorative layers only (aria-hidden in the markup). Soft lighting, a faint blueprint grid and a quiet skyline. No glow. */
+.hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.hero-bg::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(52% 70% at 74% 46%, rgba(96, 140, 184, 0.17), transparent 72%),
+    radial-gradient(40% 50% at 8% 0%, rgba(34, 211, 238, 0.045), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 45%);
+}
+.hero-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(150, 175, 200, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 175, 200, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(70% 80% at 70% 45%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(70% 80% at 70% 45%, #000 0%, transparent 75%);
+}
+.hero-skyline {
+  position: absolute; left: 0; bottom: 0; width: 100%;
+  height: clamp(150px, 20vw, 280px);
+}
+.hero-copy, .hero-mascot { position: relative; }
+.hero-mascot::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 44%;
+  width: min(125%, 620px); aspect-ratio: 1; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(128, 168, 204, 0.30), rgba(128, 168, 204, 0.12) 58%, transparent 100%);
+  animation: hero-light 10s ease-in-out infinite alternate;
+}
+.hero-mascot::after {
+  content: ""; position: absolute; z-index: -1; left: 50%; bottom: 52px;
+  width: 62%; height: 26px; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent);
+}
+@keyframes hero-light {
+  from { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
+  to   { opacity: 1;   transform: translate(-50%, -50%) scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-mascot::before { animation: none; } }
+
+/* ---------- Featured video ---------- */
+.video-grid { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 960px) { .video-grid { grid-template-columns: 1.55fr 1fr; gap: 48px; } }
+.video-frame {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000;
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+}
+.video-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-start {
+  position: absolute; inset: 0; width: 100%; padding: 0; border: 0; cursor: pointer;
+  display: grid; place-items: center; color: inherit; text-decoration: none;
+  background: linear-gradient(180deg, transparent 55%, rgba(15, 17, 21, 0.45));
+}
+.video-start[hidden] { display: none; }
+.video-start:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
+.video-play {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: rgba(15, 17, 21, 0.85); border: 1px solid var(--line-strong);
+  display: grid; place-items: center; transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.video-play::before {
+  content: ""; margin-left: 5px; border-style: solid; border-width: 11px 0 11px 18px;
+  border-color: transparent transparent transparent var(--text);
+}
+.video-start:hover .video-play, .video-start:focus-visible .video-play { border-color: var(--cyan); transform: scale(1.06); }
+.video-info h2 { margin-bottom: 12px; }
+.video-title { color: var(--text); font-size: 1.15rem; font-weight: 500; margin-bottom: 8px; }
+.video-info .credit { color: var(--muted); font-size: 0.95rem; }
+.video-short { margin: 18px 0 0; font-size: 0.98rem; }
+.video-short a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.video-short a:hover { color: var(--text); }
 
 .page-hero { padding: 64px 0 48px; }
 @media (min-width: 900px) { .page-hero { padding: 96px 0 56px; } }
