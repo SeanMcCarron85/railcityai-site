@@ -36,6 +36,7 @@
   --muted: #9aa3ad;
   --cyan: #22d3ee;
   --cyan-hover: #67e8f9;
+  --amber: #FDB21B;
   --on-cyan: #061316;
   --photo-bg: #e7e9ec; /* light backdrop behind product photos; matches the baked-in image background */
   --radius: 16px;
@@ -182,9 +183,11 @@ main { display: block; }
 .hero-bg::before {
   content: ""; position: absolute; inset: 0;
   background:
-    radial-gradient(52% 70% at 74% 46%, rgba(96, 140, 184, 0.17), transparent 72%),
-    radial-gradient(40% 50% at 8% 0%, rgba(34, 211, 238, 0.045), transparent 70%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 45%);
+    radial-gradient(52% 70% at 76% 48%, rgba(96, 140, 184, 0.26), transparent 72%),
+    radial-gradient(38% 42% at 88% 92%, rgba(253, 178, 27, 0.16), transparent 70%),
+    radial-gradient(28% 30% at 58% 96%, rgba(253, 178, 27, 0.10), transparent 70%),
+    radial-gradient(40% 50% at 8% 0%, rgba(34, 211, 238, 0.04), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 40%);
 }
 .hero-bg::after {
   content: ""; position: absolute; inset: 0;
@@ -203,7 +206,9 @@ main { display: block; }
 .hero-mascot::before {
   content: ""; position: absolute; z-index: -1; left: 50%; top: 44%;
   width: min(125%, 620px); aspect-ratio: 1; transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(128, 168, 204, 0.30), rgba(128, 168, 204, 0.12) 58%, transparent 100%);
+  background:
+    radial-gradient(closest-side, rgba(128, 168, 204, 0.38), rgba(128, 168, 204, 0.14) 58%, transparent 100%),
+    radial-gradient(40% 35% at 70% 78%, rgba(253, 178, 27, 0.16), transparent 75%);
   animation: hero-light 10s ease-in-out infinite alternate;
 }
 .hero-mascot::after {
@@ -215,7 +220,43 @@ main { display: block; }
   from { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
   to   { opacity: 1;   transform: translate(-50%, -50%) scale(1.04); }
 }
-@media (prefers-reduced-motion: reduce) { .hero-mascot::before { animation: none; } }
+
+/* Hero details: train or signal. Toggle with data-hero-detail="train"|"signal" on .hero. Default is train. */
+.hero-train, .hero-signal { display: none; }
+.hero[data-hero-detail="train"] .hero-train { display: block; }
+.hero[data-hero-detail="signal"] .hero-signal { display: block; }
+.hero-train {
+  fill: #d5dee6;
+  opacity: 0.42;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transform: translateX(-180px);
+  animation: hero-train 26s linear infinite;
+}
+@keyframes hero-train {
+  0%, 6% { transform: translateX(-180px); }
+  34% { transform: translateX(1500px); }
+  34.01%, 100% { transform: translateX(-180px); }
+}
+.hero-signal-lamp {
+  opacity: 0.28;
+  animation: hero-signal 3.2s ease-in-out infinite;
+}
+@keyframes hero-signal {
+  0%, 100% { opacity: 0.22; }
+  50% { opacity: 0.62; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-mascot::before { animation: none; }
+  .hero-train, .hero-signal-lamp { animation: none !important; }
+  .hero[data-hero-detail="train"] .hero-train {
+    transform: translateX(620px);
+    opacity: 0.38;
+  }
+  .hero[data-hero-detail="signal"] .hero-signal-lamp { opacity: 0.35; }
+}
+
+
 
 /* ---------- Featured video ---------- */
 .video-grid { display: grid; gap: 28px; align-items: center; }
@@ -318,6 +359,28 @@ main { display: block; }
 }
 .credit::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); flex: none; }
 .channel-card .btn { margin: auto 28px 28px; }
+.channel-art:not(:has(img)) { display: none; }
+.channel-card:not(:has(.channel-art img)) .channel-top { margin-top: 22px; }
+.channels-grid .channel-featured { border-color: var(--line-strong); }
+@media (min-width: 640px) {
+  .channels-grid .channel-featured { grid-column: 1 / -1; }
+}
+.channel-featured .channel-top { gap: 16px; }
+.channel-featured .channel-top .eyebrow { margin-bottom: 6px; }
+.channel-featured .channel-top h3 { font-size: 1.5rem; }
+.channel-featured .channel-mono { width: 72px; height: 72px; font-size: 1.35rem; }
+@media (min-width: 960px) {
+  .channel-featured {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 24px;
+  }
+  .channel-featured .channel-top { grid-column: 1; margin-bottom: 0; }
+  .channel-featured > p { grid-column: 1; }
+  .channel-featured .btn { grid-column: 2; grid-row: 1 / span 3; margin: 0 28px 0 0; align-self: center; }
+}
+
 
 /* Coming-soon tiles */
 .tile { min-height: 150px; }
