@@ -213,21 +213,32 @@ main { display: block; }
   to   { opacity: 1;   transform: translate(-50%, -50%) scale(1.04); }
 }
 
-/* Hero detail: a quiet passenger-train silhouette that crosses the skyline now and then. Decorative (aria-hidden). */
+/* Hero detail: a solid, opaque dark passenger-train silhouette that crosses the skyline now and then. Decorative (aria-hidden). No glow, blur, trail or mid-crossing fade. */
 .hero-train {
-  fill: #cfd9e3; opacity: 0.46;
+  fill: #0c1016;
+  fill-opacity: 1;
+  opacity: 1;
   transform-box: view-box; transform-origin: 0 0;
   transform: translateX(-430px);
   animation: hero-train 28s linear infinite;
+  filter: none;
 }
 @keyframes hero-train {
   0%, 4% { transform: translateX(-430px); }
   62% { transform: translateX(1470px); }
   62.01%, 100% { transform: translateX(-430px); }
 }
+/* Viewport-edge fade only, so the train eases in and out of the sides. Mid-crossing stays fully solid. */
+.hero-train-fade {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 22%;
+  min-height: 44px;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--bg) 0, transparent 24px, transparent calc(100% - 24px), var(--bg) 100%);
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-mascot::before { animation: none; }
-  .hero-train { animation: none !important; transform: translateX(520px); opacity: 0.4; }
+  .hero-train { animation: none !important; transform: translateX(520px); opacity: 1; }
 }
 
 
