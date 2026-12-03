@@ -323,7 +323,7 @@ main { display: block; }
 @media (min-width: 900px) { .page-hero { padding: 96px 0 56px; } }
 .page-hero p { color: var(--muted); font-size: 1.1rem; max-width: 680px; }
 
-/* Create a Host hero mascot (scoped). Official 2D lock, mirrored so the wave faces the copy — a different pose than the homepage. No label pill. */
+/* Create a Host hero mascot (scoped). Clapperboard pose; the mitten gestures toward the headline. No label pill. */
 .page-hero-with-mascot { overflow-x: clip; }
 .page-hero-grid { display: grid; gap: 16px; align-items: center; }
 .page-hero-mascot { position: relative; margin: 0; display: flex; justify-content: center; }
