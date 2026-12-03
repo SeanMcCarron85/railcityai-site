@@ -323,6 +323,35 @@ main { display: block; }
 @media (min-width: 900px) { .page-hero { padding: 96px 0 56px; } }
 .page-hero p { color: var(--muted); font-size: 1.1rem; max-width: 680px; }
 
+/* Create a Host hero mascot (scoped). Official 2D lock, mirrored so the wave faces the copy — a different pose than the homepage. No label pill. */
+.page-hero-with-mascot { overflow-x: clip; }
+.page-hero-grid { display: grid; gap: 16px; align-items: center; }
+.page-hero-mascot { position: relative; margin: 0; display: flex; justify-content: center; }
+.page-hero-mascot img {
+  display: block;
+  width: min(52vw, 180px);
+  height: auto;
+  filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.5));
+}
+.page-hero-mascot::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 48%;
+  width: min(140%, 280px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(128, 168, 204, 0.28), rgba(128, 168, 204, 0.10) 58%, transparent 100%);
+}
+@media (min-width: 900px) {
+  .page-hero-grid { grid-template-columns: 1fr minmax(220px, 300px); gap: 32px 48px; }
+  .page-hero-mascot img { width: min(100%, 300px); }
+  .page-hero-mascot::before { width: min(140%, 420px); }
+}
+
+
 /* ---------- Buttons ---------- */
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .btn {
