@@ -286,6 +286,14 @@ main { display: block; }
 
 .showcase-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
 @media (min-width: 800px) { .showcase-grid { grid-template-columns: 1fr 1fr; } }
+/* Spacing only: one remaining showcase card keeps one column's width and is centered. */
+@media (min-width: 800px) {
+  .showcase-grid > .showcase-centered {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 20px) / 2);
+  }
+}
 .showcase-card { padding: 0; overflow: hidden; gap: 0; }
 .showcase-art { aspect-ratio: 16 / 9; background: var(--surface-2); border-bottom: 1px solid var(--line); }
 .showcase-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -417,6 +425,14 @@ main { display: block; }
 .channel-card .btn { margin: auto 28px 28px; }
 .channels-grid .channel-featured { border-color: var(--line-strong); }
 @media (min-width: 640px) { .channels-grid .channel-featured { grid-column: 1 / -1; } }
+/* Spacing only: one remaining card under the featured row keeps one column's width and is centered. */
+@media (min-width: 640px) {
+  .channels-grid > .channel-centered {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 20px) / 2);
+  }
+}
 .channel-featured-body { display: flex; flex-direction: column; flex: 1; }
 .channel-featured-body > p { margin-left: 28px; margin-right: 28px; }
 .channel-featured .channel-top { gap: 16px; margin-top: 20px; }
